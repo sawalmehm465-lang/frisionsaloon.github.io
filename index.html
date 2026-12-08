@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="G2 Frisør ApS — hairdressing and barber services in Glostrup, Denmark.">
+  <meta name="theme-color" content="#171717">
+  <title>G2 Frisør ApS | Hairdressing in Glostrup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #191919;
+      --muted: #77736d;
+      --cream: #f5f1e9;
+      --paper: #fffdf9;
+      --gold: #b78b55;
+      --line: rgba(25,25,25,.13);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 5px; background: var(--gold); }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,253,249,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav { max-width: 1160px; margin: auto; padding: 19px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 18px; letter-spacing: .13em; font-weight: 700; }
+    .brand span { color: var(--gold); }
+    .navlinks { display: flex; gap: 30px; align-items: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .navlinks a:hover { color: var(--gold); }
+    .nav-cta { border: 1px solid var(--ink); padding: 11px 16px; }
+    .hero { background: var(--cream); overflow: hidden; }
+    .hero-inner { max-width: 1160px; margin: auto; min-height: 610px; padding: 92px 28px 84px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 55px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; }
+    h1 { font: 600 clamp(48px, 6vw, 78px)/1.06 var(--serif); letter-spacing: -.035em; margin: 22px 0; max-width: 660px; }
+    h1 em { color: var(--gold); font-style: normal; }
+    .hero-copy { color: #625e58; line-height: 1.85; font-size: 16px; max-width: 490px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 15px 21px; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; transition: .2s; }
+    .button-dark { background: var(--ink); color: white; border: 1px solid var(--ink); }
+    .button-dark:hover { background: var(--gold); border-color: var(--gold); }
+    .button-light { border: 1px solid rgba(25,25,25,.35); }
+    .button-light:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-art { min-height: 410px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .art-frame { width: min(100%, 430px); aspect-ratio: .88; background: #242321; position: relative; overflow: hidden; }
+    .art-frame:before { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(226,194,151,.55); }
+    .art-circle { position: absolute; width: 270px; height: 270px; border: 1px solid rgba(226,194,151,.45); border-radius: 50%; left: 50%; top: 48%; transform: translate(-50%,-50%); }
+    .art-circle:before, .art-circle:after { content: ""; position: absolute; border: 1px solid rgba(226,194,151,.25); border-radius: 50%; inset: 22px; }
+    .art-circle:after { inset: 48px; }
+    .scissor { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%) rotate(-35deg); color: #d5b487; font: 150px/1 var(--serif); opacity: .9; }
+    .art-label { position: absolute; bottom: 43px; left: 0; right: 0; text-align: center; color: #e7d7c2; font: 600 22px var(--serif); letter-spacing: .16em; }
+    .art-small { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: #b8a48b; font-size: 9px; letter-spacing: .25em; text-transform: uppercase; }
+    section { padding: 100px 28px; }
+    .container { max-width: 1080px; margin: auto; }
+    .section-head { max-width: 650px; margin-bottom: 48px; }
+    h2 { font: 600 clamp(36px, 4vw, 51px)/1.12 var(--serif); letter-spacing: -.025em; margin: 15px 0; }
+    .section-intro { color: var(--muted); line-height: 1.85; max-width: 600px; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; align-items: start; }
+    .about-mark { border-left: 2px solid var(--gold); padding: 12px 0 12px 25px; color: var(--muted); line-height: 1.8; }
+    .about-copy p { color: #66615b; line-height: 1.95; margin: 0 0 18px; }
+    .facts { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 42px; }
+    .fact { padding: 25px 22px 25px 0; }
+    .fact + .fact { border-left: 1px solid var(--line); padding-left: 24px; }
+    .fact strong { display: block; font: 600 30px var(--serif); color: var(--gold); margin-bottom: 7px; }
+    .fact span { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .services { background: #1b1b1a; color: #fffaf2; }
+    .services .section-intro { color: #b7b0a7; }
+    .service-panel { border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); padding: 34px 0; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .service-panel h3 { font: 500 30px var(--serif); margin: 0 0 8px; }
+    .service-panel p { color: #b7b0a7; margin: 0; line-height: 1.7; }
+    .service-number { color: var(--gold); font: 26px var(--serif); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .address-card { background: var(--cream); padding: 42px; }
+    .address-card h3 { font: 500 29px var(--serif); margin: 0 0 18px; }
+    .address-card p { color: var(--muted); line-height: 1.8; margin: 0 0 24px; }
+    .address-line { font-weight: 600; line-height: 1.7; }
+    .map-link { display: inline-block; margin-top: 25px; color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 5px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .visit-note { color: var(--muted); line-height: 1.9; }
+    footer { background: #171717; color: #f5f1e9; padding: 34px 28px; }
+    .footer-inner { max-width: 1080px; margin: auto; display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .footer-brand { font-weight: 700; letter-spacing: .14em; }
+    footer small { color: #aaa39a; line-height: 1.7; }
+    @media (max-width: 760px) {
+      .nav { padding: 16px 20px; }
+      .navlinks { gap: 13px; font-size: 10px; }
+      .navlinks a:not(.nav-cta) { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding: 70px 22px 55px; gap: 38px; }
+      .hero-art { min-height: 330px; }
+      .art-frame { max-width: 350px; }
+      section { padding: 72px 22px; }
+      .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 32px; }
+      .facts { grid-template-columns: 1fr; }
+      .fact, .fact + .fact { border-left: 0; border-bottom: 1px solid var(--line); padding: 20px 0; }
+      .fact:last-child { border-bottom: 0; }
+      .service-panel { align-items: flex-start; }
+      .address-card { padding: 30px 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">G2 <span>FRISØR</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#visit">Visit</a>
+        <a class="nav-cta" href="#visit">Find Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Hairdressing · Glostrup, Denmark</div>
+          <h1>Style begins<br>with <em>the details.</em></h1>
+          <p class="hero-copy">G2 Frisør ApS is a hairdressing business based in Glostrup, Denmark. Discover our company and find us at Glostrup Shoppingcenter.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#visit">Find Our Location</a>
+            <a class="button button-light" href="#about">Discover G2 Frisør</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="G2 Frisør brand illustration">
+          <div class="art-frame">
+            <div class="art-circle"></div>
+            <div class="scissor">✂</div>
+            <div class="art-label">G2 FRISØR</div>
+            <div class="art-small">Hairdressing · Glostrup</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="eyebrow">About the company</div>
+            <h2>A local hairdressing business with roots in Glostrup.</h2>
+            <div class="about-mark">Established in 2016, G2 Frisør ApS is registered in Denmark as a company operating in hairdressing and barber services.</div>
+          </div>
+          <div class="about-copy">
+            <p>G2 Frisør ApS is a Danish private limited company (Anpartsselskab) established on 20 June 2016. The company’s registered business purpose is to operate a hairdressing business and related activities.</p>
+            <p>The company is located at Glostrup Shoppingcenter 12, ground floor, in 2600 Glostrup, Denmark.</p>
+            <div class="facts">
+              <div class="fact"><strong>2016</strong><span>Year established</span></div>
+              <div class="fact"><strong>14</strong><span>Employees · Sep 2026</span></div>
+              <div class="fact"><strong>DK</strong><span>Based in Denmark</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Business activity</div>
+          <h2>Hairdressing &amp; barber services.</h2>
+          <p class="section-intro">The company is registered under business activity code 962100: operation of hairdressing and barber salons.</p>
+        </div>
+        <div class="service-panel">
+          <div>
+            <h3>Hairdressing and barber salon</h3>
+            <p>Hairdressing services and related business activities.</p>
+          </div>
+          <div class="service-number">01</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <div class="visit-grid">
+          <div>
+            <div class="eyebrow">Visit G2 Frisør</div>
+            <h2>Find us in<br>Glostrup.</h2>
+            <p class="visit-note">G2 Frisør ApS is located at Glostrup Shoppingcenter in the city of Glostrup, Denmark.</p>
+          </div>
+          <div class="address-card">
+            <h3>Our location</h3>
+            <p class="address-line">G2 Frisør ApS<br>Glostrup Shoppingcenter 12, st.<br>2600 Glostrup<br>Denmark</p>
+            <p>Company registration number (CVR): 37821853</p>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Glostrup+Shoppingcenter+12%2C+2600+Glostrup%2C+Denmark" target="_blank" rel="noopener">View on Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">G2 FRISØR ApS</div>
+      <small>CVR 37821853 · Glostrup, Denmark<br>© <span id="year"></span> G2 Frisør ApS</small>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
